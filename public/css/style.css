@@ -1,0 +1,261 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+/* Navbar */
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass{
+    color: #2e922d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222222 !important;
+}
+
+/* Footer */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-social , .f-info-links, .f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-social i{
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.f-info{
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+
+/* Cards */
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400 !important;
+}
+
+.listing-link{
+    text-decoration: none;
+}
+
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* New Page */
+
+.add-btn{
+    background-color: #145747 !important;
+    border: none !important;
+}
+
+/* Edit Page */
+
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.show-img{
+    height: 30vh;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* map */
+#map {
+    height: 400px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121D19;
+    color: #F6F5F0;
+}
+
+.dark-mode .navbar {
+    background-color: #1E3028;
+}
+
+.dark-mode .nav-link {
+    color: #F6F5F0 !important;
+}
+
+.dark-mode .listing-card {
+    background-color: #1E3028;
+    color: #F6F5F0;
+}
+
+.dark-mode .card-text {
+    color: #F6F5F0;
+}
+
+.dark-mode .f-info {
+    background-color: #1E3028;
+    color: #F6F5F0;
+}
+
+.dark-mode .f-info-links a {
+    color: #F6F5F0;
+}
+
+/* Dark Mode Submit Button */
+body.dark-mode button[type="submit"] {
+    background-color: #CAD2C5 !important;
+    color: #183D32 !important;
+    border: none !important;
+}
+
+/* Button Hover */
+body.dark-mode button[type="submit"]:hover {
+    background-color: #339074 !important;
+}
+
+body.dark-mode .btn {
+    background: #145747 !important;
+    color: #e4e7e6 !important;
+    border-color: #CAD2C5 !important;
+}
+
+body.dark-mode .btn:hover {
+    background-color: #AAB9AC !important;
+    color: #040504 !important;
+    border-color: #AAB9AC !important;
+}
+.btn-search {
+    border-radius: 25px!important;
+    padding: 0 1rem 0 1rem!important;
+}
+
+.btn-search i{
+    display: inline;
+    margin-right: 0.5rem;
+}
+
+.search-inp {
+    border-radius: 25px!important;
+    padding: 0.5rem 3rem 0.5rem 5rem!important;
+    width: 300px!important;
+    font-size: 0.96rem!important;
+    font-weight: bold!important;
+}
+
+.discover-nav a{
+    font-size: 1.5rem!important;
+    font-weight: bold!important;
+}
+
+.suggestions-box {
+    position: absolute;
+    background: white;
+    width: 250px;
+    z-index: 1000;
+    border-radius: 8px;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestion-item:hover {
+    background: #eee;
+}
+
+.auth-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("/login-bg.jpeg") center 35% / cover no-repeat;
+    padding: 30px;
+}
+
+.auth-card {
+    background: rgb(246, 247, 246);
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.auth-card h2 {
+    text-align: center;
+    font-weight: 700;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #040404;
+}
+
+.auth-card .btn {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+body:has(.auth-page) .container {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
