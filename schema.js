@@ -1,26 +1,42 @@
 const Joi = require("joi");
 
 const listingSchema = Joi.object({
-    listing : Joi.object({
-        title: Joi.string().required(),
-        description: Joi.string().required(),
-        location: Joi.string().required(),
-        country: Joi.string().required(),
-        price: Joi.number().required().min(0),
+    listing: Joi.object({
+        title: Joi.string().trim().min(1).required(),
+        description: Joi.string().trim().min(1).required(),
+        location: Joi.string().trim().min(1).required(),
+        country: Joi.string().trim().min(1).required(),
+
+        price: Joi.number().min(0).required(),
+
         image: Joi.object({
             url: Joi.string().allow("", null),
             filename: Joi.string().allow("", null)
-        }).optional(),
+        }).unknown(false).optional(),
+
         category: Joi.string()
-        .valid("Trending", "Rooms", "Iconic City", "Amazing Pools", "Treking", "Villa", "Hotels", "Camping", "Resort", "Arctic", "Others").required()
-    }).required()
-});
+            .valid(
+                "Trending",
+                "Rooms",
+                "Iconic City",
+                "Amazing Pools",
+                "Treking",
+                "Villa",
+                "Hotels",
+                "Camping",
+                "Resort",
+                "Arctic",
+                "Others"
+            )
+            .required()
+    }).unknown(false).required()
+}).unknown(false);
 
-module.exports = {listingSchema};
-
-module.exports.reviewSchema = Joi.object({
+const reviewSchema = Joi.object({
     review: Joi.object({
-        rating: Joi.number().required().min(1).max(5),
-        comment: Joi.string().required()
-    }).required()
-});
+        rating: Joi.number().integer().min(1).max(5).required(),
+        comment: Joi.string().trim().min(1).required()
+    }).unknown(false).required()
+}).unknown(false);
+
+module.exports = { listingSchema, reviewSchema };

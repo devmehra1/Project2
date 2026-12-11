@@ -7,6 +7,14 @@ const listingController = require("../controllers/listings.js");
 const multer = require('multer');
 const {storage} = require("../cloudConfig.js");
 const upload = multer({storage});
+const ExpressError = require("../utils/ExpressError.js");
+
+router.param("id", (req, res, next, id) => {
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+        return next(new ExpressError(400, "Invalid Listing ID"));
+    }
+    next();
+});
 
 router.route("/")
 .get(wrapAsync(listingController.index))
