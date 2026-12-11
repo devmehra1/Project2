@@ -25,9 +25,9 @@
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
   </head>
-  <body>
+  <body class="d-flex flex-column min-vh-100">
     <%- include("../includes/navbar.ejs") %>
-    <div class="container">
+    <div class="container flex-grow-1">
       <%- include("../includes/flash.ejs") %> <%- body %>
     </div>
 
@@ -39,7 +39,14 @@
     ></script>
 
     <script src="/js/script.js"></script>
-
+    <script>
+    setTimeout(() => {
+        document.querySelectorAll(".flash-container .alert").forEach(alert => {
+            const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+</script>
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
   </body>
 </html>

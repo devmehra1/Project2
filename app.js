@@ -97,6 +97,11 @@ app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
+// Home Route
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 // 404 Error
 app.all("/{*splat}", (req, res, next) => {
     next(new ExpressError(404, "Page not Found!"));
