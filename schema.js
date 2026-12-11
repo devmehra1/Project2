@@ -10,7 +10,9 @@ const listingSchema = Joi.object({
         image: Joi.object({
             url: Joi.string().allow("", null),
             filename: Joi.string().allow("", null)
-        }).optional()
+        }).optional(),
+        category: Joi.string()
+        .valid("Trending", "Rooms", "Iconic City", "Amazing Pools", "Trekking", "Castles", "Mountains", "Camping", "Farms", "Arctic", "Others").required()
     }).required()
 });
 

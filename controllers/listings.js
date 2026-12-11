@@ -3,16 +3,35 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({accessToken: mapToken});
 
-module.exports.index = async (req, res) => {
-    let { location } = req.query;
-    let filter = {};
 
-    if(location) {
-      filter.location = { $regex: location, $options: 'i' };
+
+
+module.exports.index = async (req, res) => {
+    const { location, category } = req.query;
+    const filter = {};
+
+    if (location) {
+        filter.location = { $regex: location, $options: "i" };
     }
+
+    if (category) {
+        filter.category = category;
+    }
+
     const allListing = await Listing.find(filter);
-    res.render("listings/index", { allListing });
-  }
+
+    const trendingListing = await Listing.findOne({
+        category: "Trending"
+    });
+
+    res.render("listings/index", {
+        allListing,
+        category,
+        location,
+        trendingListing
+    });
+};
+
 
 module.exports.searchSuggestions = async (req, res) => {
     let { q } = req.query;
@@ -103,3 +122,4 @@ module.exports.destroyListing = async (req, res) => {
     req.flash("success", "Listing Deleted!");
     res.redirect("/listings");
   }
+

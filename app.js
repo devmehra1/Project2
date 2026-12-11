@@ -25,8 +25,10 @@ const reviewRouter = require("./Routes/review.js");
 const userRouter = require("./Routes/user.js");
 
 // MongoDB Atlas Connection
-const dbUrl = process.env.ATLASDB_URL;
+// const dbUrl = process.env.ATLASDB_URL;
 
+
+const dbUrl = "mongodb://127.0.0.1:27017/wanderlust";
 main()
     .then(() => {
         console.log("Connected to DB");
@@ -38,6 +40,8 @@ main()
 async function main() {
     await mongoose.connect(dbUrl);
 }
+
+
 
 // Express Configuration
 app.set("view engine", "ejs");
@@ -79,6 +83,11 @@ app.use(flash());
 // Passport Configuration
 app.use(passport.initialize());
 app.use(passport.session());
+
+app.use((req, res, next) => {
+    res.locals.currUser = req.user;
+    next();
+});
 
 passport.use(new LocalStrategy(User.authenticate()));
 

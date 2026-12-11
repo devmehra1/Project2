@@ -1,135 +1,166 @@
+
 <% layout("/layouts/boilerplate") %>
-  <style>
-    #filters{
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .filter{
-      text-align: center;
-      margin-right: 2rem;
-      opacity: 0.8;
-    }
-    .filter:hover{
-      opacity: 1.4;
-      cursor: pointer;
-      transform: scale(1.1);
-      transition: all 0.3s ease-in-out;
-    }
 
-.form-check {
-  border: 2px solid #343a40;
-  border-radius: 12px;
-  padding: 10px 15px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: fit-content;
-  margin-left: auto;
-}
+<!-- MOBILE HERO -->
+<section class="mobile-hero">
+    <img
+        src="/mountain.jpg"
+        onerror="this.onerror=null;this.src='/default.jpg'"
+        class="hero-bg"
+        alt="Explore destinations"
+    >
 
-.form-check-input {
-  margin: 0 !important;
-  width: 2.5rem;
-  height: 1.3rem;
-}
+    <div class="hero-overlay"></div>
 
-.form-check-label {
-  margin: 0;
-  font-size: 16px;
-}
+    <div class="hero-content">
+        <p class="hero-tag">EXPLORE THE WORLD</p>
+        <h1>Discover<br>Amazing Places</h1>
+        <p class="hero-subtitle">Find your next unforgettable destination.</p>
 
-.form-check:hover{
-  background-color: #379043!important;
-  color: white;
-}
-  </style>
-
-   <div id="filters">
-      <div class="filter">
-       <div><i class="fa-notdog-duo fa-solid fa-fire"></i></div> 
-        <p>Trending</p>
-      </div>
-
-      <div class="filter">
-       <div><i class="fa-solid fa-bed"></i></div> 
-        <p>Rooms</p>
-      </div>
-
-            <div class="filter">
-       <div><i class="fa-solid fa-city"></i></i></div> 
-        <p>Iconic City</p>
-      </div>
-
-      <div class="filter">
-       <div><i class="fa-solid fa-dungeon"></i></div> 
-        <p>Castles</p>
-      </div>
-
-            <div class="filter">
-       <div><i class="fa-solid fa-person-hiking"></i></div> 
-        <p>Treking</p>
-      </div>
-
-      <div class="filter">
-       <div><i class="fa-solid fa-person-swimming"></i></div> 
-        <p>Amazing Pools</p>
-      </div>
-
-            <div class="filter">
-       <div><i class="fa-solid fa-mountain"></i></div> 
-        <p>Mountain</p>
-      </div>
-
-      <div class="filter">
-       <div><i class="fa-solid fa-tents"></i></div> 
-        <p>Camping</p>
-      </div>
-
-            <div class="filter">
-       <div><i class="fa-solid fa-seedling"></i></div> 
-        <p>Farms</p>
-      </div>
-
-      <div class="filter">
-       <div><i class="fa-solid fa-snowman"></i></div> 
-        <p>Arctic</p>
-      </div>
-
-      <div class="form-check form-switch ms-auto mb-3">
-  <input
-    class="form-check-input"
-    type="checkbox"
-    role="switch"
-    id="themeSwitch"
-  >
-  <label class="form-check-label" for="themeSwitch">
-    Dark Mode
-  </label>
-</div>
-   </div>
-
-    <div class="row row-cols-lg-3 row-cols-md-2 mt-3
-     row-cols-sm-1">
-         <% for(let listing of allListing){ %>
-          <a href="/listings/<%= listing._id %>" class="listing-link">
-    <div class="card col listing-card">
-  <img
-   src="<%= listing.image.url %>" 
-   class="card-img-top"
-   alt="listing_image" 
-   style="height: 12rem;"
-   />
-   <div class="card-img-overlay"></div>
-  <div class="card-body">
-    <p class="card-text">
-       <b><%= listing.title %></b><br>
-       &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
-    </p>
-  </div>
+        <form action="/listings" method="GET" class="hero-search">
+            <i class="fa-solid fa-magnifying-glass-location"></i>
+            <input
+                type="search"
+                name="location"
+                placeholder="Where do you want to go?"
+                autocomplete="off"
+            >
+            <button type="submit">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
     </div>
+</section>
+
+<!-- CATEGORIES -->
+<div id="filters">
+
+    <% const categories = [
+        ["Trending","fire"],
+        ["Rooms","bed"],
+        ["Iconic City","city"],
+        ["Castles","dungeon"],
+        ["Treking","person-hiking"],
+        ["Amazing Pools","person-swimming"],
+        ["Mountains","mountain"],
+        ["Camping","tents"],
+        ["Farms","seedling"],
+        ["Arctic","snowman"],
+        ["Others","ellipsis"]
+    ]; %>
+
+    <% categories.forEach(([name, icon]) => { %>
+        <div class="filter">
+            <a
+                href="/listings?category=<%= encodeURIComponent(name) %>"
+                class="text-decoration-none"
+            >
+                <i class="fa-solid fa-<%= icon %>"></i>
+                <p><%= name %></p>
+            </a>
+        </div>
+    <% }) %>
+
+</div> <!-- FIX: filters properly closed -->
+
+<!-- SEARCH / CATEGORY HEADING -->
+<% if (location || category) { %>
+    <div class="container-fluid px-3 mt-4">
+
+        <% if (location) { %>
+            <h3 class="fw-bold">Results for "<%= location %>"</h3>
+            <p class="text-muted">
+                Explore available stays in this destination.
+            </p>
+        <% } else if (category) { %>
+            <h3 class="fw-bold"><%= category %> Listings</h3>
+        <% } %>
+
+    </div>
+<% } %>
+
+<!-- LISTINGS -->
+<% if (allListing.length === 0) { %>
+
+    <div class="text-center mt-5 w-100">
+        <i class="fa-solid fa-face-frown fa-2x mb-3"></i>
+
+        <% if (location) { %>
+            <h5>No listings found in "<%= location %>"</h5>
+            <p class="text-muted">Try searching another destination.</p>
+        <% } else if (category) { %>
+            <h5>No listings available in this category.</h5>
+        <% } else { %>
+            <h5>There are currently no listings available.</h5>
+        <% } %>
+
+        <a href="/listings" class="btn btn-success mt-2 mb-5">
+            Show all Listings
+        </a>
+    </div>
+
+<% } else { %>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+        <% for(let listing of allListing) { %>
+
+            <div class="col">
+                <a
+                    href="/listings/<%= listing._id %>"
+                    class="listing-link"
+                >
+                    <div class="card listing-card">
+
+                        <img
+                            src="<%= listing.image?.url || '/mountain.jpg' %>"
+                            onerror="this.onerror=null;this.src='/default.jpg'"
+                            class="card-img-top"
+                            alt="<%= listing.title %>"
+                            style="height: 12rem; object-fit: cover;"
+                        >
+
+                        <div class="card-img-overlay"></div>
+
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b><%= listing.title %></b>
+                                <br>
+                                &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+                            </p>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+        <% } %>
+
+    </div>
+
+<% } %>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="/listings">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
     </a>
-    <% } %>
-    </div>
 
+    <a href="/listings?category=Trending">
+        <i class="fa-regular fa-heart"></i>
+        <span>Wishlist</span>
+    </a>
+
+    <a href="/listings/new">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add</span>
+    </a>
+
+    <a href="<%= currUser ? '/logout' : '/login' %>">
+        <i class="fa-regular fa-user"></i>
+        <span><%= currUser ? 'Logout' : 'Login' %></span>
+    </a>
+
+</nav>

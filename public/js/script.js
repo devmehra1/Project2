@@ -17,27 +17,6 @@
   })
 })()
 
-// Dark Mode
-const themeSwitch = document.getElementById("themeSwitch");
-
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-mode");
-}
-
-if (themeSwitch) {
-  themeSwitch.checked = savedTheme === "dark";
-
-  themeSwitch.addEventListener("change", () => {
-    document.body.classList.toggle("dark-mode", themeSwitch.checked);
-
-    localStorage.setItem(
-      "theme",
-      themeSwitch.checked ? "dark" : "light"
-    );
-  });
-}
 
 const input = document.getElementById("destinationSearch");
 const box = document.getElementById("suggestions");

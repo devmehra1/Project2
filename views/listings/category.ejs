@@ -1,0 +1,57 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container category-container">
+
+    <!-- Category Heading -->
+    <h2 class="category-heading">
+        <%= category %> Listings
+    </h2>
+
+    <!-- Responsive Listing Cards -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+        <% for (let listing of allListing) { %>
+
+            <div class="col">
+
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+
+                    <div class="card listing-card">
+
+                        <img
+                            src="<%= listing.image.url %>"
+                            class="card-img-top"
+                            alt="listing_image"
+                        />
+
+                        <div class="card-img-overlay"></div>
+
+                        <div class="card-body">
+
+                            <p class="card-text">
+                                <b><%= listing.title %></b>
+                                <br>
+                                &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+    <!-- No Listings Message -->
+    <% if (allListing.length === 0) { %>
+        <p class="text-muted mt-3">
+            No listings found in this category.
+        </p>
+    <% } %>
+
+</div>
