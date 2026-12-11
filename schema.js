@@ -12,7 +12,7 @@ const listingSchema = Joi.object({
             filename: Joi.string().allow("", null)
         }).optional(),
         category: Joi.string()
-        .valid("Trending", "Rooms", "Iconic City", "Amazing Pools", "Trekking", "Castles", "Mountains", "Camping", "Farms", "Arctic", "Others").required()
+        .valid("Trending", "Rooms", "Iconic City", "Amazing Pools", "Treking", "Villa", "Hotels", "Camping", "Resort", "Arctic", "Others").required()
     }).required()
 });
 

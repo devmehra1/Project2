@@ -58,6 +58,28 @@
                 <div class="invalid-feedback">Please enter a description.</div>
             </div>
 
+            <!-- CATEGORY -->
+            <div class="mb-4">
+                <label class="form-label" for="category">Category</label>
+                <select
+                    id="category"
+                    name="listing[category]"
+                    class="form-select edit-input"
+                    required
+                >
+                    <option value="" disabled>Select a category</option>
+                    <% ["Trending", "Rooms", "Iconic City", "Villa", "Treking", "Amazing Pools", "Hotels", "Camping", "Resort", "Arctic"].forEach(category => { %>
+                        <option
+                            value="<%= category %>"
+                            <%= listing.category === category ? "selected" : "" %>
+                        >
+                            <%= category %>
+                        </option>
+                    <% }) %>
+                </select>
+                <div class="invalid-feedback">Please select a category.</div>
+            </div>
+
             <div class="edit-divider"></div>
 
             <div class="edit-section-title">
