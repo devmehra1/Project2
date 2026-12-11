@@ -1373,3 +1373,14 @@ body:has(.auth-page) .container {
         color: #198754 !important;
     }
 }
+
+@media (max-width: 767px) {
+    .mobile-card-gap > .col {
+        padding-bottom: 0 !important;
+    }
+
+    .mobile-card-gap {
+        row-gap: 5px !important;
+        --bs-gutter-y: 5px !important;
+    }
+}
